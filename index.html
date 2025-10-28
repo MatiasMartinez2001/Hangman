@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ta-Te-Ti Avanzado</title>
 <style>
-body { font-family: "Poppins", sans-serif; background: radial-gradient(circle at top left, #6a11cb, #2575fc); color: #fff; text-align: center; height: 100vh; margin:0; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Poppins", sans-serif; background: radial-gradient(circle at top left, #6a11cb, #2575fc); color: #fff; text-align: center; min-height: 100vh; display:flex; flex-direction:column; }
+
+/* Header Styles */
+header { background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1)); backdrop-filter: blur(10px); padding: 20px 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); border-bottom: 2px solid rgba(255,255,255,0.1); }
+header h1 { font-size: 2.5rem; margin: 0; text-shadow: 3px 3px 8px rgba(0,0,0,0.5); letter-spacing: 2px; }
+header p { margin-top: 8px; font-size: 1rem; opacity: 0.9; font-weight: 300; }
+
+/* Main Content */
+.main-content { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
 h1 { margin-bottom:10px; text-shadow: 2px 2px 6px rgba(0,0,0,0.3); }
 .mode-select { margin-bottom: 15px; }
 select { padding: 8px 12px; border-radius: 8px; border: none; font-size:1rem; }
@@ -21,11 +30,35 @@ select { padding: 8px 12px; border-radius: 8px; border: none; font-size:1rem; }
 .status { font-size:1.3rem; margin-bottom:15px; font-weight:500; }
 .button { background-color:#fff; color:#2575fc; border:none; border-radius:8px; padding:12px 24px; font-size:1rem; cursor:pointer; transition: all 0.3s; box-shadow:0 4px 8px rgba(0,0,0,0.2); }
 .button:hover { background-color:#dfe4ff; transform: scale(1.05); }
+
+/* Footer Styles */
+footer { background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1)); backdrop-filter: blur(10px); padding: 25px 40px; box-shadow: 0 -4px 20px rgba(0,0,0,0.3); border-top: 2px solid rgba(255,255,255,0.1); margin-top: auto; }
+.footer-content { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; gap: 20px; }
+.footer-left { text-align: left; }
+.footer-left h3 { font-size: 1.3rem; margin-bottom: 8px; color: #00c3ff; text-shadow: 0 0 10px rgba(0,195,255,0.5); }
+.footer-left p { font-size: 0.9rem; opacity: 0.8; }
+.footer-right { text-align: right; }
+.footer-right p { font-size: 0.85rem; opacity: 0.7; margin-bottom: 5px; }
+.cascade-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 20px; font-size: 0.9rem; font-weight: 500; transition: all 0.3s; }
+.cascade-badge:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+.cascade-icon { font-size: 1.2rem; }
+
+@media (max-width: 768px) {
+    header { padding: 15px 20px; }
+    header h1 { font-size: 1.8rem; }
+    .footer-content { flex-direction: column; text-align: center; }
+    .footer-left, .footer-right { text-align: center; }
+}
 </style>
 </head>
 <body>
 
+<header>
 <h1>🎯 Ta-Te-Ti Avanzado</h1>
+<p>El clásico juego de estrategia con estilo moderno</p>
+</header>
+
+<div class="main-content">
 
 <div class="mode-select">
 <label for="mode">Modo de juego:</label>
@@ -43,6 +76,24 @@ select { padding: 8px 12px; border-radius: 8px; border: none; font-size:1rem; }
 <div class="status" id="status">Turno de: <span id="turn-color" style="color:#00c3ff;">X</span></div>
 <div class="board" id="board"></div>
 <button class="button" id="reset">Reiniciar partida</button>
+
+</div>
+
+<footer>
+<div class="footer-content">
+<div class="footer-left">
+<h3>Ta-Te-Ti Avanzado</h3>
+<p>Desarrollado por Matías Martinez Torres</p>
+</div>
+<div class="footer-right">
+<p>Mejorado con IA</p>
+<div class="cascade-badge">
+<span class="cascade-icon">🤖</span>
+<span>Powered by Cascade AI</span>
+</div>
+</div>
+</div>
+</footer>
 
 <script>
 const board = document.getElementById("board");
